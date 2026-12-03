@@ -1,5 +1,5 @@
 /*
- * Copyright 2020-2024. Huawei Technologies Co., Ltd. All rights reserved.
+ * Copyright 2020-2026. Huawei Technologies Co., Ltd. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License")
  * you may not use this file except in compliance with the License.
@@ -112,8 +112,8 @@ public class FlutterBackgroundRunner implements MethodCallHandler {
                 if (isNotReady()) {
                     flutterEngine = new FlutterEngine(context);
 
-                    final FlutterCallbackInformation flutterCallbackInfo
-                        = FlutterCallbackInformation.lookupCallbackInformation(callbackHandle);
+                    final FlutterCallbackInformation flutterCallbackInfo = FlutterCallbackInformation
+                            .lookupCallbackInformation(callbackHandle);
                     final DartExecutor executor = flutterEngine.getDartExecutor();
                     initializeMethodChannel(executor);
                     final DartCallback dartCallback = new DartCallback(assets, appBundlePath, flutterCallbackInfo);
@@ -152,7 +152,7 @@ public class FlutterBackgroundRunner implements MethodCallHandler {
     public void executeDartCallbackInBgIsolate(final Intent intent, final CountDownLatch latch) {
         if (flutterEngine == null) {
             Log.i(TAG,
-                "A background message could not be handled in Dart as no onBackgroundLocation handler has been registered");
+                    "A background message could not be handled in Dart as no onBackgroundLocation handler has been registered");
             return;
         }
         Result result = null;
