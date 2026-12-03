@@ -1,3 +1,7 @@
+## 6.12.0+303
+
+- Compiles against Android SDK 36. AGP 9 rejects a library whose compileSdk is lower than its AndroidX dependencies require, which broke apps on Flutter 3.50.
+
 ## 6.12.0+302
 
 - Fixed stability and performance issues.
